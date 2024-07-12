@@ -7,7 +7,7 @@
 - Spring MVC 환경설정, /ping 호출 확인
 - MyBatis 연동, /requests 호출 확인
 
-[개발환경 세팅](week1/task/개발환경세팅.md)
+[강의 정리](week1/study.md) / [개발환경 세팅](week1/task/개발환경세팅.md) / [소스 코드](week1/task/mvc-practice)
 
 ### 다음 주 계획
 - HTTP 통신, REST API 학습
