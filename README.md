@@ -23,3 +23,15 @@
 ### 다음 주 계획
 - 스프링 부트 환경 구축
 - 로그인 수 조회 API 구현, 통계 SQL 작성
+
+## 3주차 (7/20 ~ 7/26)
+### 진행 내용
+- 스프링 부트 환경 구축, /ping 호출 확인
+- 로그인 수 조회 API 구현
+- 통계 API SQL 작성
+
+[강의 정리](week3/study.md) / [소스 코드](week3/task/comentoStatistic) / [SQL](week3/task/sql/statistic.sql)
+
+### 다음 주 계획
+- SW 활용 현황 API 구현
+- API 가이드 문서 보완
