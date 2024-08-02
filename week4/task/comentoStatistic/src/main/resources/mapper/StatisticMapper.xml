@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.demo.comentoStatistic.dao.StatisticMapper">
+
+    <select id="selectYearLogin" parameterType="string" resultType="YearCountDto">
+        select concat('20', #{year}) as year, count(*) as totCnt
+        from statistic.requestInfo ri
+        where left(ri.createDate, 2) = #{year};
+    </select>
+
+
+    <select id="selectYearMonthLogin" parameterType="string" resultType="YearMonthCountDto">
+        select concat('20', #{yearMonth}) as yearMonth, count(*) as totCnt
+        from statistic.requestInfo ri
+        where left(ri.createDate, 4) = #{yearMonth};
+    </select>
+
+    <!-- 월별 접속자 수 -->
+    <select id="selectMonthLogin" parameterType="string" resultType="int">
+        select count(*)
+        from statistic.requestInfo
+        where requestCode = 'L'
+        and substr(createDate, 1, 4) = #{yearMonth}
+    </select>
+
+    <!-- 일자별 접속자 수 -->
+    <select id="selectDateLogin" parameterType="string" resultType="int">
+        select count(*)
+        from statistic.requestInfo
+        where requestCode = 'L'
+        and substr(createDate, 1, 6) = #{date}
+    </select>
+
+    <!-- 평균 하루 로그인 수 -->
+    <select id="selectAverageLogin" parameterType="string" resultType="double">
+        select ifnull(round(avg(totCnt), 1), 0)
+        from (
+            select substr(createDate, 1, 6) as loginDate, count(*) as totCnt
+            from statistic.requestInfo
+            where requestCode = 'L'
+            and substr(createDate, 1, 4) = #{yearMonth}
+            group by substr(createDate, 1, 6)
+        ) d
+    </select>
+
+    <!-- 해당 월의 공휴일 목록 -->
+    <select id="selectHolidays" parameterType="string" resultType="string">
+        select holidayDate
+        from statistic.holiday
+        where substr(holidayDate, 1, 4) = #{yearMonth}
+    </select>
+
+    <!-- 휴일을 제외한 로그인 수 (주말, 공휴일 제외) -->
+    <select id="selectWeekdayLogin" resultType="int">
+        select count(*)
+        from statistic.requestInfo
+        where requestCode = 'L'
+        and substr(createDate, 1, 4) = #{yearMonth}
+        and dayofweek(concat('20', substr(createDate, 1, 6))) not in (1, 7)
+        <if test="holidays.size() > 0">
+            and substr(createDate, 1, 6) not in
+            <foreach collection="holidays" item="holiday" open="(" separator="," close=")">
+                #{holiday}
+            </foreach>
+        </if>
+    </select>
+
+    <!-- 부서별 월별 로그인 수 -->
+    <select id="selectDepartmentLogin" resultType="int">
+        select count(*)
+        from statistic.requestInfo r
+        join statistic.user u on r.userID = u.userID
+        where r.requestCode = 'L'
+        and substr(r.createDate, 1, 4) = #{yearMonth}
+        and u.hr_organ = #{department}
+    </select>
+
+</mapper>
