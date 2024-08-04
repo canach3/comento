@@ -35,3 +35,12 @@
 ### 다음 주 계획
 - SW 활용 현황 API 구현
 - API 가이드 문서 보완
+
+## 4주차 (7/27 ~ 8/4)
+### 진행 내용
+- 공휴일 테이블 추가
+- SW 활용 현황 API 5개 구현
+- API 가이드 문서 보완
+- 마지막 수업 내용 정리
+
+[강의 정리](week4/study.md) / [소스 코드](week4/task/comentoStatistic) / [SQL](week4/task/sql/holiday.sql) / [API 가이드 문서](<week4/task/SW 활용 현황 API 가이드.pdf>)
